@@ -1,0 +1,84 @@
+:root {
+  --green: #81C240;
+  --forest: #1A2E14;
+  --text: #3A4D33;
+  --light: #F2F8EC;
+  --line: #E1EAD8;
+  --link: #2C5A1C;
+  --orange: #E8701A;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #FFFFFF;
+  color: var(--forest);
+  font-family: 'Karla', system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+img { max-width: 100%; }
+a { color: var(--link); }
+a:hover { color: #1A3A10; }
+input::placeholder { color: #8FA386; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+[id] { scroll-margin-top: 16px; }
+
+.skip { position: absolute; left: -9999px; top: 0; background: var(--forest); color: #fff; padding: 10px 16px; z-index: 10; }
+.skip:focus { left: 8px; top: 8px; }
+.topbar { height: 8px; background: var(--green); }
+
+/* Buttons */
+.btn { display: inline-block; padding: 15px 26px; border-radius: 10px; text-decoration: none; font-weight: 700; }
+.btn--green { background: var(--green); color: var(--forest); }
+.btn--green:hover { background: #73B033; color: var(--forest); }
+.btn--sm { padding: 11px 20px; }
+
+/* Header */
+.site-header { border-bottom: 1px solid var(--line); background: #fff; }
+.site-header__inner { max-width: 1280px; margin: 0 auto; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; position: relative; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--forest); }
+.brand img { display: block; height: 48px; width: auto; }
+.brand span { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; }
+.main-nav { display: flex; align-items: center; gap: 28px; font-size: 16px; font-weight: 600; }
+.main-nav a:not(.btn) { color: var(--forest); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.main-nav a:not(.btn):hover, .main-nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.tag-soon { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #FBE3CF; color: #8A3F0B; }
+.menu-toggle { display: none; }
+
+@media (max-width: 760px) {
+  .site-header__inner { padding: 14px 20px; }
+  .brand img { height: 40px; }
+  .menu-toggle { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border: 1px solid var(--forest); border-radius: 10px; background: #fff; color: var(--forest); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .menu-toggle__bars, .menu-toggle__bars::before, .menu-toggle__bars::after { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; position: relative; }
+  .menu-toggle__bars::before, .menu-toggle__bars::after { content: ''; position: absolute; left: 0; }
+  .menu-toggle__bars::before { top: -6px; }
+  .menu-toggle__bars::after { top: 6px; }
+  .main-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 20; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 20px; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 16px 24px rgba(26,46,20,0.12); font-size: 18px; }
+  .main-nav.is-open { display: flex; }
+  .main-nav a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .main-nav .btn { margin-top: 16px; text-align: center; }
+}
+
+/* Footer */
+.site-footer { background: var(--forest); color: #C3D4B9; border-top: 8px solid var(--green); }
+.site-footer__inner { max-width: 1280px; margin: 0 auto; padding: 48px 24px 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; font-size: 15px; }
+.site-footer__name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #fff; font-size: 18px; }
+.site-footer__nav { display: flex; flex-wrap: wrap; gap: 24px; }
+.site-footer__nav a { color: #EEF5E8; }
+
+/* Small-screen tidy-ups for the page sections (which use inline styles from the design) */
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .hero { min-height: 520px !important; }
+  .hero__inner { padding-bottom: 64px !important; }
+  .hero__lede { font-size: 19px !important; }
+  .hero__caption { left: 20px; right: 20px !important; bottom: 12px !important; font-size: 12px !important; text-align: right; }
+  .hero__kicker { font-size: 12px !important; padding: 6px 12px !important; letter-spacing: 0.06em !important; }
+  .hero__inner { padding-left: 20px !important; padding-right: 20px !important; }
+  .pad-section { padding-top: 64px !important; padding-bottom: 64px !important; }
+}
+
+/* Format picker on book pages */
+.format-option { border: 1px solid #CFE0C2; background: #fff; }
+.format-option:has(input:checked) { border: 2px solid var(--green); background: var(--light); }

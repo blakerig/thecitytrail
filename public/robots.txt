@@ -1,0 +1,7 @@
+# Preview: keep search engines out until launch day.
+# On launch, replace with:
+#   User-agent: *
+#   Allow: /
+#   Sitemap: https://thecitytrail.com/sitemap-index.xml
+User-agent: *
+Disallow: /

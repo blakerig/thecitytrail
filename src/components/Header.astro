@@ -1,0 +1,37 @@
+---
+const path = Astro.url.pathname;
+const cur = (p) => (path === p ? 'page' : undefined);
+---
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="/" class="brand" aria-label="City Trail home">
+      <img src="/images/logo.png" alt="" width="41" height="48">
+      <span>City Trail</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+      <span class="menu-toggle__bars" aria-hidden="true"></span>
+      <span class="menu-toggle__label">Menu</span>
+    </button>
+    <nav id="main-nav" class="main-nav" aria-label="Main">
+      <a href="/#books">Guidebooks</a>
+      <a href="/our-story/" aria-current={cur('/our-story/')}>Our story</a>
+      <a href="/app/" aria-current={cur('/app/')}>Our app <span class="tag-soon">Soon</span></a>
+      <a href="/#books" class="btn btn--green btn--sm">Shop</a>
+    </nav>
+  </div>
+</header>
+<script>
+  const btn = document.querySelector('.menu-toggle');
+  const nav = document.getElementById('main-nav');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    nav?.classList.toggle('is-open', !open);
+  });
+  nav?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      btn?.setAttribute('aria-expanded', 'false');
+      nav.classList.remove('is-open');
+    })
+  );
+</script>
